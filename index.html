@@ -76,6 +76,11 @@
 
     span.highlight { background-color: #ffffd0; }
 
+    /* the two research lines in the bio, one colour each */
+    .line-build, .line-use { font-style: normal; font-weight: 700; }
+    .line-build { color: #0f766e; }
+    .line-use { color: #c2410c; }
+
     /* keep the * and † marks from pushing their line down */
     sup { line-height: 0; }
 
@@ -266,14 +271,14 @@
           advised by <a href="http://www.mysmu.edu/faculty/davidlo/">Prof. David Lo</a>
           (ACM, IEEE, and ASE Fellow).
           My research focuses on <strong>trustworthy SWE agents</strong> (e.g., AI coding agents), along two lines:
-          <em>how to build them</em> — what developers struggle with when engineering these agents, and how to make them reliable and secure —
-          and <em>how to use them for software engineering</em> (AI4SE), turning agents into dependable tools for real-world development and maintenance.
+          <em class="line-build">how to build them</em> — what developers struggle with when engineering these agents, and how to make them reliable and secure —
+          and <em class="line-use">how to use them for software engineering</em> (AI4SE), turning agents into dependable tools for real-world development and maintenance.
           My approach is user- and developer-centered: empirical studies reveal what is missing, and new techniques close the gaps.
           Broadly, my work spans software engineering, AI, and mining software repositories.
         </p>
         <p>
           I work closely with <a href="https://who.paris.inria.fr/Julia.Lawall/">Dr.&nbsp;Julia&nbsp;Lawall</a> (Inria Paris)
-          on Linux kernel maintenance and tracing bugs and vulnerabilities back to their root-cause commits (SZZ),
+          on Linux kernel maintenance and tracing bugs and vulnerabilities back to their root-cause commits (the SZZ algorithm),
           and with <a href="https://homepage.zhouyang.me/">Dr.&nbsp;Zhou&nbsp;Yang</a> (University of Alberta)
           on trustworthy SWE agents.
         </p>
@@ -630,7 +635,7 @@
     <tr>
       <td style="padding:20px 16px 30px;text-align:center;font-size:12px;color:#999">
         &copy; 2026 Yunbo Lyu. &middot;
-        Last updated: October 28, 2026 &middot;
+        Last updated: December 1, 2026 &middot;
         Design based on <a href="https://jonbarron.info/">Jon Barron</a>.
       </td>
     </tr>
