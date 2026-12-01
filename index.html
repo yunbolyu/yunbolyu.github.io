@@ -18,6 +18,9 @@
       font-size: 14px;
     }
     html, body { overflow-x: clip; }
+    /* spacing knobs: line spacing inside every list (news, publications, talks, awards,
+       services), and half the gap between two papers */
+    :root { --list-lh: 1.4; --pub-gap: 4px; }
     body { background: #fff; color: #000; margin: 0; counter-reset: pub; }
     *, *::before, *::after { box-sizing: border-box; }
     img { max-width: 100%; height: auto; }
@@ -33,12 +36,22 @@
       font-family: 'Lato', Verdana, Helvetica, sans-serif;
       font-size: 22px;
     }
+    /* group label (a year, "Preprints", a kind of service): coloured, with a hairline to the right */
     h3 {
-      margin: 22px 0 0 0;
-      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0 0 0;
+      font-weight: 700;
       font-family: 'Lato', Verdana, Helvetica, sans-serif;
-      font-size: 17px;
-      color: #444;
+      font-size: 15px;
+      line-height: 1.25;
+      color: #1f4e8c;
+    }
+    h3::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid #e5e5e5;
     }
 
     .name {
@@ -63,16 +76,19 @@
 
     span.highlight { background-color: #ffffd0; }
 
+    /* keep the * and † marks from pushing their line down */
+    sup { line-height: 0; }
+
     ol.pubs {
       list-style: none;
       padding: 0 0 0 60px;
-      margin: 8px 0 0 0;
+      margin: 4px 0 0 0;
     }
     ol.pubs > li {
       counter-increment: pub;
       position: relative;
-      padding: 6px 0;
-      line-height: 1.55;
+      padding: var(--pub-gap) 0;
+      line-height: var(--list-lh);
     }
     ol.pubs > li::before {
       content: counter(pub) ".";
@@ -80,7 +96,7 @@
       left: -42px;
       width: 26px;
       text-align: right;
-      top: 6px;
+      top: var(--pub-gap);
       color: #888;
       font-variant-numeric: tabular-nums;
     }
@@ -88,10 +104,10 @@
     ol.pubs .award { color: #b8860b; font-weight: 700; }
 
     ul.plain { list-style: none; padding-left: 40px; margin: 8px 0 0 0; }
-    ul.plain li { margin-bottom: 6px; line-height: 1.55; }
+    ul.plain li { margin-bottom: 6px; line-height: var(--list-lh); }
 
     ul.svc { list-style: none; padding-left: 40px; margin: 6px 0 0 0; }
-    ul.svc li { margin-bottom: 3px; line-height: 1.55; }
+    ul.svc li { margin-bottom: 3px; line-height: var(--list-lh); }
 
     ul.news {
       list-style: none;
@@ -100,7 +116,7 @@
     }
     ul.news li {
       margin-bottom: 4px;
-      line-height: 1.55;
+      line-height: var(--list-lh);
     }
     .news-date {
       color: #888;
@@ -204,7 +220,6 @@
 
       /* pub number gap */
       h2 { font-size: 20px; }
-      h3 { font-size: 16px; }
 
       /* nav may wrap onto 2 lines on narrow phones — give more anchor offset */
       h2[id] { scroll-margin-top: 100px; }
