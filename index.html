@@ -119,14 +119,18 @@
       padding-left: 40px;
       margin: 8px 0 0 0;
     }
+    /* date sits in its own column, so wrapped lines align with the text */
     ul.news li {
+      position: relative;
+      padding-left: 67px;
       margin-bottom: 4px;
       line-height: var(--list-lh);
     }
     .news-date {
+      position: absolute;
+      left: 0;
       color: #888;
       font-variant-numeric: tabular-nums;
-      margin-right: 4px;
     }
     details.news-more { margin-top: 4px; }
     details.news-more > summary {
@@ -312,7 +316,7 @@
       <td style="padding:16px;width:100%;vertical-align:middle">
         <h2 id="news">News</h2>
         <ul class="news">
-          <li><span class="news-date">[2026.12]</span> Five papers accepted at ICSE 2027: four in the Research Track and one in the Student Research Competition (SRC). See you in Dublin 🇮🇪.</li>
+          <li><span class="news-date">[2026.12]</span> Five papers accepted at ICSE 2027 (four in the Research Track, one in the SRC). See you in Dublin 🇮🇪.</li>
           <li><span class="news-date">[2026.08]</span> One paper accepted in the Research Papers track of ASE 2026. See you in Munich 🇩🇪.</li>
           <li><span class="news-date">[2026.04]</span> Three papers accepted at ACL 2026, ISSTA 2026, and EASE 2026.</li>
           <li><span class="news-date">[2026.02]</span> Our paper won the <span class="highlight">IEEE Computer Society TCSE Distinguished Paper Award</span> at SANER 2026.</li>
